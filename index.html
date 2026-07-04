@@ -451,6 +451,7 @@
       display: grid;
       place-items: center;
       transition: 0.25s ease;
+      z-index: 2;
     }
 
     .category-card:hover .arrow {
@@ -588,15 +589,16 @@
       position: relative;
       overflow: hidden;
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      justify-content: space-between;
       padding: 32px;
     }
 
     .portrait-card::before {
       content: "";
       position: absolute;
-      inset: 44px 46px 118px;
-      border-radius: 90px 90px 28px 28px;
+      inset: 26px 26px 148px;
+      border-radius: 30px;
       background:
         radial-gradient(circle at 50% 22%, rgba(200,245,66,0.7), transparent 22%),
         linear-gradient(180deg, rgba(72,199,221,0.22), rgba(255,255,255,0.16));
@@ -605,16 +607,40 @@
     }
 
     .portrait-card::after {
-      content: "Design\A Creator";
+      content: "Upload\A Image";
       white-space: pre;
       position: absolute;
       left: 42px;
       top: 42px;
-      font-size: 48px;
+      font-size: 42px;
       line-height: 0.86;
       letter-spacing: -0.08em;
       font-weight: 950;
       color: rgba(16, 21, 51, 0.08);
+    }
+
+    .portrait-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 320px;
+      min-height: 300px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: rgba(16, 21, 51, 0.46);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .portrait-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .portrait-card .name {
@@ -756,6 +782,60 @@
       width: var(--w);
       border-radius: 999px;
       background: linear-gradient(90deg, var(--cyan), var(--green));
+    }
+
+    .experience-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .experience-card {
+      border-radius: 30px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 26px;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience-card::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 245, 66, 0.24), transparent 68%);
+    }
+
+    .experience-time {
+      color: var(--cyan-dark);
+      font-size: 13px;
+      font-weight: 950;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .experience-detail {
+      position: relative;
+      z-index: 1;
+    }
+
+    .experience-detail h3 {
+      font-size: 26px;
+      letter-spacing: -0.05em;
+      margin-bottom: 10px;
+    }
+
+    .experience-detail p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
     }
 
     .contact-section {
@@ -908,6 +988,10 @@
         grid-template-columns: 1fr;
       }
 
+      .experience-card {
+        grid-template-columns: 1fr;
+      }
+
       .work-card.large {
         min-height: 430px;
       }
@@ -952,6 +1036,7 @@
 
       .category-card,
       .skill-card,
+      .experience-card,
       .about-content,
       .contact-box {
         padding: 24px;
@@ -965,24 +1050,151 @@
         flex-direction: column;
       }
     }
+
+    .edit-toolbar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: min(520px, calc(100vw - 36px));
+      padding: 12px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 50px rgba(16, 21, 51, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .edit-toolbar button {
+      border: 0;
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #101533;
+      background: rgba(238, 245, 247, 0.95);
+      transition: 0.2s ease;
+      font-family: inherit;
+    }
+
+    .edit-toolbar button:hover {
+      transform: translateY(-1px);
+      background: rgba(200, 245, 66, 0.88);
+    }
+
+    .edit-toolbar select,
+    .edit-toolbar input[type="color"] {
+      height: 38px;
+      border: 1px solid rgba(16, 21, 51, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .edit-toolbar select {
+      max-width: 132px;
+      padding: 0 10px;
+    }
+
+    .edit-toolbar input[type="color"] {
+      width: 46px;
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .edit-toolbar .primary {
+      background: linear-gradient(135deg, rgba(200, 245, 66, 1), rgba(72, 199, 221, 0.9));
+    }
+
+    .edit-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%);
+      z-index: 9999;
+      max-width: min(560px, calc(100vw - 36px));
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(16, 21, 51, 0.88);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.5;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      text-align: center;
+    }
+
+    .edit-hint.show {
+      opacity: 1;
+    }
+
+    body.edit-mode [contenteditable="true"] {
+      outline: 2px dashed rgba(72, 199, 221, 0.72);
+      outline-offset: 4px;
+      border-radius: 8px;
+      cursor: text;
+    }
+
+    body.edit-mode img[data-editable-image="true"] {
+      outline: 3px dashed rgba(200, 245, 66, 0.95);
+      outline-offset: 6px;
+      cursor: pointer;
+      filter: saturate(1.08);
+    }
   </style>
 </head>
 
 <body>
   <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="edit-toolbar" aria-label="网页编辑工具">
+    <button class="primary" type="button" id="editToggle">开启编辑</button>
+    <button type="button" id="fontSmaller">字号 -</button>
+    <button type="button" id="fontLarger">字号 +</button>
+    <button type="button" id="fontReset">恢复字号</button>
+    <select id="fontFamilyPicker" aria-label="选择字体">
+      <option value="">默认字体</option>
+      <option value='"Microsoft YaHei", "PingFang SC", sans-serif'>微软雅黑</option>
+      <option value='SimSun, serif'>宋体</option>
+      <option value='KaiTi, serif'>楷体</option>
+      <option value='Arial, sans-serif'>Arial</option>
+      <option value='Georgia, serif'>Georgia</option>
+    </select>
+    <input id="textColorPicker" type="color" value="#101533" aria-label="选择文字颜色" />
+    <button type="button" id="styleReset">恢复字体颜色</button>
+    <button type="button" id="letterTighter">字距 -</button>
+    <button type="button" id="letterLooser">字距 +</button>
+    <button type="button" id="lineTighter">行距 -</button>
+    <button type="button" id="lineLooser">行距 +</button>
+    <button type="button" id="spacingReset">恢复间距</button>
+    <button type="button" id="saveEdits">保存修改</button>
+    <button type="button" id="clearEdits">清除本地修改</button>
+    <button type="button" id="deleteSection" style="background:#ffeaea;color:#c53030;">🗑 删除板块</button>
+  </div>
+  <div class="edit-hint" id="editHint">已开启编辑：直接点击文字修改；点击图片可上传替换；选中文字后可调整字号、字体、颜色、字距和行距；点击"删除板块"后点击任意板块即可删除。</div>
+  <input id="imagePicker" type="file" accept="image/*" hidden />
 
   <main class="page">
     <nav class="nav glass">
       <a class="logo" href="#home" aria-label="返回首页">
         <span class="logo-mark"></span>
-        <span>YU PORTFOLIO</span>
+        <span>XIA GUO JUAN</span>
       </a>
       <div class="nav-links">
         <a href="#home">首页</a>
-        <a href="#categories">作品分类</a>
         <a href="#about">关于我</a>
         <a href="#skills">擅长技能</a>
+        <a href="#experience">工作经历</a>
         <a href="#contact">联系我</a>
+        <a href="#categories">作品分类</a>
       </div>
     </nav>
 
@@ -990,7 +1202,7 @@
       <div class="tube"></div>
 
       <div class="top-meta reveal">
-        <div class="years">2024<br />2026</div>
+        <div class="years">2017<br />2026</div>
         <div class="hero-type">PORTFOLIO / UI UX DESIGN</div>
       </div>
 
@@ -1003,7 +1215,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#works">查看作品 →</a>
+          <a class="btn btn-primary" href="#categories">查看作品 →</a>
           <a class="btn btn-ghost" href="#contact">联系我</a>
         </div>
       </div>
@@ -1017,139 +1229,15 @@
       </aside>
     </header>
 
-    <section id="categories">
-      <div class="section-heading reveal">
-        <div>
-          <div class="section-kicker">Works Category</div>
-          <h2 class="section-title">作品分类展示</h2>
-        </div>
-        <p class="section-desc">
-          根据不同项目类型进行分类展示，方便访客快速了解你的设计能力范围和作品方向。
-        </p>
-      </div>
-
-      <div class="category-grid">
-        <article class="category-card glass reveal">
-          <span class="arrow">→</span>
-          <span class="card-index">01</span>
-          <h3>UI/UX Design</h3>
-          <p>移动端界面、网页界面、产品原型、交互流程与用户体验优化。</p>
-        </article>
-
-        <article class="category-card glass reveal">
-          <span class="arrow">→</span>
-          <span class="card-index">02</span>
-          <h3>Web Design</h3>
-          <p>官网、落地页、个人网站、响应式网页和数字产品展示页面。</p>
-        </article>
-
-        <article class="category-card glass reveal">
-          <span class="arrow">→</span>
-          <span class="card-index">03</span>
-          <h3>Brand Design</h3>
-          <p>品牌视觉、Logo、VI 延展、色彩系统与基础视觉规范设计。</p>
-        </article>
-
-        <article class="category-card glass reveal">
-          <span class="arrow">→</span>
-          <span class="card-index">04</span>
-          <h3>Poster Design</h3>
-          <p>活动海报、运营视觉、小红书封面、节气科普与内容视觉包装。</p>
-        </article>
-
-        <article class="category-card glass reveal">
-          <span class="arrow">→</span>
-          <span class="card-index">05</span>
-          <h3>Data Visualization</h3>
-          <p>数据看板、可视化大屏、图表界面、业务监测与分析系统设计。</p>
-        </article>
-
-        <article class="category-card glass reveal">
-          <span class="arrow">→</span>
-          <span class="card-index">06</span>
-          <h3>Creative Practice</h3>
-          <p>创意实验、3D 视觉、动效探索、风格化版式与视觉概念设计。</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="works">
-      <div class="section-heading reveal">
-        <div>
-          <div class="section-kicker">Selected Works</div>
-          <h2 class="section-title">精选作品</h2>
-        </div>
-        <p class="section-desc">
-          这里可以替换成你的真实项目封面和项目介绍，突出项目目标、设计亮点与最终成果。
-        </p>
-      </div>
-
-      <div class="work-grid">
-        <article class="work-card large glass reveal">
-          <div class="work-cover">
-            <div class="mock-window">
-              <div class="mock-lines">
-                <span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-          <div class="work-info">
-            <div class="tags">
-              <span>Dashboard</span>
-              <span>UI Design</span>
-              <span>2026</span>
-            </div>
-            <h3>智能气象数据可视化平台</h3>
-            <p>
-              面向气象业务场景的数据监测与预测分析界面设计，强化信息层级、地图视图、指标卡片与趋势分析体验。
-            </p>
-          </div>
-        </article>
-
-        <article class="work-card glass reveal">
-          <div class="work-cover">
-            <div class="mock-window">
-              <div class="mock-lines">
-                <span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-          <div class="work-info">
-            <div class="tags">
-              <span>Mobile App</span>
-              <span>UX</span>
-            </div>
-            <h3>健康管理 App 设计</h3>
-            <p>围绕健康记录、数据提醒和用户行为路径进行轻量化界面设计。</p>
-          </div>
-        </article>
-
-        <article class="work-card glass reveal">
-          <div class="work-cover">
-            <div class="mock-window">
-              <div class="mock-lines">
-                <span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-          <div class="work-info">
-            <div class="tags">
-              <span>Brand</span>
-              <span>Visual</span>
-            </div>
-            <h3>品牌视觉与海报系统</h3>
-            <p>为内容传播与活动推广建立统一的视觉语言、版式规则和色彩记忆点。</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section id="about">
       <div class="about-wrap">
         <aside class="portrait-card glass reveal">
+          <div class="portrait-photo">
+            <img src="assets/portrait.png" alt="个人照片" />
+          </div>
           <div class="name">
-            <strong>About Me</strong>
-            <span>UI/UX Designer · Visual Creator · Web Explorer</span>
+            <strong>关于我</strong>
+            <span>夏国娟&nbsp;&nbsp;1994&nbsp;&nbsp;08<br />团队意识强 / 有责任心 / 效率高，为人正直诚实 / 积极主动 / 沟通能力强。</span>
           </div>
         </aside>
 
@@ -1157,8 +1245,16 @@
           <div class="section-kicker">About Me</div>
           <h3>关于我</h3>
           <p>
-            我是一名关注用户体验与视觉表达的设计创作者，擅长将复杂信息转化为清晰、易用且具有视觉吸引力的数字界面。
-            在设计过程中，我注重产品逻辑、信息层级、交互体验与视觉风格之间的平衡，能够从需求分析、原型设计、视觉设计到最终交付进行完整推进。
+            <strong>四川大学&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自考本科</strong>
+          </p>
+          <p>
+            具备良好美术设计能力 / 具备 VI 系统独立设计能力，拥有丰富的场内氛围布置效果图及落地实施工作经验。
+          </p>
+          <p>
+            熟练运用AI工具辅助及ai 3D模型建构。
+          </p>
+          <p>
+            <strong>熟知印刷材质及工艺知识价格控制。</strong>
           </p>
 
           <div class="stats">
@@ -1194,32 +1290,86 @@
         <article class="skill-card glass reveal">
           <h3>设计能力 <small>DESIGN</small></h3>
           <div class="skill-row">
-            <div class="skill-name"><span>UI/UX Design</span><span>92%</span></div>
+            <div class="skill-name"><span>CDR</span><span>92%</span></div>
             <div class="bar"><i style="--w:92%"></i></div>
           </div>
           <div class="skill-row">
-            <div class="skill-name"><span>Visual Design</span><span>88%</span></div>
+            <div class="skill-name"><span>PS</span><span>88%</span></div>
             <div class="bar"><i style="--w:88%"></i></div>
           </div>
           <div class="skill-row">
-            <div class="skill-name"><span>Brand & Poster</span><span>82%</span></div>
+            <div class="skill-name"><span>AI</span><span>82%</span></div>
             <div class="bar"><i style="--w:82%"></i></div>
           </div>
         </article>
 
         <article class="skill-card glass reveal">
-          <h3>工具与前端 <small>TOOLS</small></h3>
+          <h3>设计能力 <small>DESIGN</small></h3>
           <div class="skill-row">
-            <div class="skill-name"><span>Figma / Axure</span><span>90%</span></div>
-            <div class="bar"><i style="--w:90%"></i></div>
+            <div class="skill-name"><span>CDR</span><span>92%</span></div>
+            <div class="bar"><i style="--w:92%"></i></div>
           </div>
           <div class="skill-row">
-            <div class="skill-name"><span>Photoshop / Illustrator</span><span>86%</span></div>
-            <div class="bar"><i style="--w:86%"></i></div>
+            <div class="skill-name"><span>PS</span><span>88%</span></div>
+            <div class="bar"><i style="--w:88%"></i></div>
           </div>
           <div class="skill-row">
-            <div class="skill-name"><span>HTML / CSS / JavaScript</span><span>76%</span></div>
-            <div class="bar"><i style="--w:76%"></i></div>
+            <div class="skill-name"><span>AI</span><span>82%</span></div>
+            <div class="bar"><i style="--w:82%"></i></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-heading reveal">
+        <div>
+          <div class="section-kicker">Experience</div>
+          <h2 class="section-title">工作经历</h2>
+        </div>
+        <p class="section-desc">
+          这里可以填写你的实习、项目协作或正式工作经历，突出岗位职责、参与项目和最终成果。
+        </p>
+      </div>
+
+      <div class="experience-list">
+        <article class="experience-card glass reveal">
+          <div class="experience-time">2025/5 - 至今</div>
+          <div class="experience-detail">
+            <h3>新风天域·顾连医疗&nbsp;&nbsp;&nbsp;上市集团分公司1000-9999人</h3>
+            <p>
+              负责产品界面设计、交互原型、视觉规范整理与页面落地协作，参与从需求理解到设计交付的完整流程。
+            </p>
+          </div>
+        </article>
+
+        <article class="experience-card glass reveal">
+          <div class="experience-time">2023/7 - 2025/4</div>
+          <div class="experience-detail">
+            <h3>视觉设计 / 项目实践</h3>
+            <p>
+              参与品牌视觉、海报设计、网页界面和作品集项目制作，积累多类型视觉表达与版式设计经验。
+            </p>
+          </div>
+        </article>
+
+        <article class="experience-card glass reveal">
+          <div class="experience-time">2021/11 - 2023/6</div>
+          <div class="experience-detail">
+            <h3>新媒体视觉设计</h3>
+            <p>
+              负责活动海报、内容封面、社交媒体配图和视觉物料设计，提升信息呈现的清晰度与传播吸引力。
+            </p>
+          </div>
+        </article>
+
+        <article class="experience-card glass reveal">
+          <div class="experience-time">2017/11 - 2021/9</div>
+          <div class="experience-detail">
+            <h3>设计学习与创意探索</h3>
+            <p>
+              系统学习界面设计、版式设计、色彩搭配和基础前端知识，并完成多个个人作品集与练习项目。
+            </p>
           </div>
         </article>
       </div>
@@ -1227,7 +1377,7 @@
 
     <section class="contact-section" id="contact">
       <div class="contact-box glass reveal">
-        <h2 class="contact-title">Let’s Create <em>Together</em></h2>
+        <h2 class="contact-title">Let's Create <em>Together</em></h2>
         <p class="contact-desc">
           如果你对我的作品感兴趣，或希望一起推进设计项目，可以通过以下三种方式联系我。
         </p>
@@ -1236,13 +1386,13 @@
           <article class="contact-card">
             <div class="contact-icon">@</div>
             <h3>Email</h3>
-            <p>yourname@email.com</p>
+            <p>864958954@qq.com</p>
           </article>
 
           <article class="contact-card">
             <div class="contact-icon">微</div>
             <h3>WeChat</h3>
-            <p>your_wechat_id</p>
+            <p>147-8180-6776</p>
           </article>
 
           <article class="contact-card">
@@ -1254,6 +1404,61 @@
       </div>
     </section>
 
+    <section id="categories">
+      <div class="section-heading reveal">
+        <div>
+          <div class="section-kicker">Works Category</div>
+          <h2 class="section-title">作品分类展示</h2>
+        </div>
+        <p class="section-desc">
+          根据不同项目类型进行分类展示，方便访客快速了解你的设计能力范围和作品方向。
+        </p>
+      </div>
+
+      <div class="category-grid">
+        <article class="category-card glass reveal">
+          <a class="arrow" href="1.html" aria-label="查看 UI/UX Design 图片作品">→</a>
+          <span class="card-index">01</span>
+          <h3>UI/UX Design</h3>
+          <p>移动端界面、网页界面、产品原型、交互流程与用户体验优化。</p>
+        </article>
+
+        <article class="category-card glass reveal">
+          <a class="arrow" href="gallery.html?category=web" aria-label="查看 Web Design 图片作品">→</a>
+          <span class="card-index">02</span>
+          <h3>Web Design</h3>
+          <p>官网、落地页、个人网站、响应式网页和数字产品展示页面。</p>
+        </article>
+
+        <article class="category-card glass reveal">
+          <a class="arrow" href="gallery.html?category=brand" aria-label="查看 Brand Design 图片作品">→</a>
+          <span class="card-index">03</span>
+          <h3>Brand Design</h3>
+          <p>品牌视觉、Logo、VI 延展、色彩系统与基础视觉规范设计。</p>
+        </article>
+
+        <article class="category-card glass reveal">
+          <a class="arrow" href="gallery.html?category=poster" aria-label="查看 Poster Design 图片作品">→</a>
+          <span class="card-index">04</span>
+          <h3>Poster Design</h3>
+          <p>活动海报、运营视觉、小红书封面、节气科普与内容视觉包装。</p>
+        </article>
+
+        <article class="category-card glass reveal">
+          <a class="arrow" href="gallery.html?category=data" aria-label="查看 Data Visualization 图片作品">→</a>
+          <span class="card-index">05</span>
+          <h3>Data Visualization</h3>
+          <p>数据看板、可视化大屏、图表界面、业务监测与分析系统设计。</p>
+        </article>
+
+        <article class="category-card glass reveal">
+          <a class="arrow" href="gallery.html?category=creative" aria-label="查看 Creative Practice 图片作品">→</a>
+          <span class="card-index">06</span>
+          <h3>Creative Practice</h3>
+          <p>创意实验、3D 视觉、动效探索、风格化版式与视觉概念设计。</p>
+        </article>
+      </div>
+    </section>
     <footer>
       <span>© 2026 YU Portfolio. All rights reserved.</span>
       <span>Designed with clarity, light and creative energy.</span>
@@ -1282,6 +1487,821 @@
       el.style.transitionDelay = `${Math.min(index * 0.035, 0.28)}s`;
       observer.observe(el);
     });
+
+    const editToggle = document.getElementById("editToggle");
+    const fontSmaller = document.getElementById("fontSmaller");
+    const fontLarger = document.getElementById("fontLarger");
+    const fontReset = document.getElementById("fontReset");
+    const fontFamilyPicker = document.getElementById("fontFamilyPicker");
+    const textColorPicker = document.getElementById("textColorPicker");
+    const styleReset = document.getElementById("styleReset");
+    const letterTighter = document.getElementById("letterTighter");
+    const letterLooser = document.getElementById("letterLooser");
+    const lineTighter = document.getElementById("lineTighter");
+    const lineLooser = document.getElementById("lineLooser");
+    const spacingReset = document.getElementById("spacingReset");
+    const saveEdits = document.getElementById("saveEdits");
+    const clearEdits = document.getElementById("clearEdits");
+    const editHint = document.getElementById("editHint");
+    const imagePicker = document.getElementById("imagePicker");
+    const textStoreKey = "portfolio-inline-text-v1";
+    const imageStoreKey = "portfolio-inline-images-v1";
+    const fontStoreKey = "portfolio-inline-fonts-v1";
+    const spacingStoreKey = "portfolio-inline-spacing-v1";
+    const styleStoreKey = "portfolio-inline-styles-v1";
+    const editableTextSelector = [
+      "h1",
+      "h2",
+      "h3",
+      "p",
+      ".years",
+      ".hero-type",
+      ".name strong",
+      ".name span",
+      ".tag",
+      ".skill-name span",
+      ".tags span",
+      ".contact-icon",
+      "footer span",
+      ".nav-links a",
+      ".logo > span:last-child"
+    ].join(",");
+
+    let editMode = false;
+    let currentImage = null;
+    let activeTextItem = null;
+    let savedTextRange = null;
+    const textItems = Array.from(document.querySelectorAll(editableTextSelector));
+    const imageItems = Array.from(document.querySelectorAll("img"));
+
+    function readSaved(key) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || "{}");
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function showEditHint(message) {
+      editHint.textContent = message;
+      editHint.classList.add("show");
+      window.clearTimeout(showEditHint.timer);
+      showEditHint.timer = window.setTimeout(() => {
+        editHint.classList.remove("show");
+      }, 2400);
+    }
+
+    function applySavedEdits() {
+      const savedText = readSaved(textStoreKey);
+      const savedImages = readSaved(imageStoreKey);
+      const savedFonts = readSaved(fontStoreKey);
+      const savedSpacing = readSaved(spacingStoreKey);
+      const savedStyles = readSaved(styleStoreKey);
+
+      textItems.forEach((el, index) => {
+        el.dataset.editKey = `text-${index}`;
+        el.dataset.originalFontSize = window.getComputedStyle(el).fontSize;
+        if (savedText[el.dataset.editKey]) {
+          el.innerHTML = savedText[el.dataset.editKey];
+        }
+        if (savedFonts[el.dataset.editKey]) {
+          el.style.fontSize = savedFonts[el.dataset.editKey];
+        }
+        if (savedSpacing[el.dataset.editKey]) {
+          el.style.letterSpacing = savedSpacing[el.dataset.editKey].letterSpacing || "";
+          el.style.lineHeight = savedSpacing[el.dataset.editKey].lineHeight || "";
+        }
+        if (savedStyles[el.dataset.editKey]) {
+          el.style.fontFamily = savedStyles[el.dataset.editKey].fontFamily || "";
+          el.style.color = savedStyles[el.dataset.editKey].color || "";
+        }
+      });
+
+      imageItems.forEach((img, index) => {
+        img.dataset.editKey = `image-${index}`;
+        img.dataset.editableImage = "true";
+        if (savedImages[img.dataset.editKey]) {
+          img.src = savedImages[img.dataset.editKey];
+        }
+      });
+    }
+
+    function setEditMode(enabled) {
+      editMode = enabled;
+      document.body.classList.toggle("edit-mode", editMode);
+      editToggle.textContent = editMode ? "关闭编辑" : "开启编辑";
+      textItems.forEach((el) => {
+        el.setAttribute("contenteditable", editMode ? "true" : "false");
+        el.setAttribute("spellcheck", "false");
+      });
+
+      showEditHint(editMode ? "已开启编辑：直接点击文字修改；点击图片可上传替换；选中文字后可调整字号、字体、颜色、字距和行距。" : "已关闭编辑。");
+    }
+
+    function storeCurrentEdits() {
+      const savedText = {};
+      textItems.forEach((el) => {
+        savedText[el.dataset.editKey] = el.innerHTML;
+      });
+      localStorage.setItem(textStoreKey, JSON.stringify(savedText));
+      showEditHint("修改已保存到当前浏览器。");
+    }
+
+    function storeCurrentFonts() {
+      const savedFonts = {};
+      textItems.forEach((el) => {
+        if (el.style.fontSize) {
+          savedFonts[el.dataset.editKey] = el.style.fontSize;
+        }
+      });
+      localStorage.setItem(fontStoreKey, JSON.stringify(savedFonts));
+    }
+
+    function storeCurrentSpacing() {
+      const savedSpacing = {};
+      textItems.forEach((el) => {
+        if (el.style.letterSpacing || el.style.lineHeight) {
+          savedSpacing[el.dataset.editKey] = {
+            letterSpacing: el.style.letterSpacing || "",
+            lineHeight: el.style.lineHeight || ""
+          };
+        }
+      });
+      localStorage.setItem(spacingStoreKey, JSON.stringify(savedSpacing));
+    }
+
+    function storeCurrentStyles() {
+      const savedStyles = {};
+      textItems.forEach((el) => {
+        if (el.style.fontFamily || el.style.color) {
+          savedStyles[el.dataset.editKey] = {
+            fontFamily: el.style.fontFamily || "",
+            color: el.style.color || ""
+          };
+        }
+      });
+      localStorage.setItem(styleStoreKey, JSON.stringify(savedStyles));
+    }
+
+    function getActiveTextItem() {
+      if (activeTextItem && textItems.includes(activeTextItem)) {
+        return activeTextItem;
+      }
+      return null;
+    }
+
+    function saveSelectionRange() {
+      const sel = window.getSelection();
+      const container = getActiveTextItem();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed || !container) return;
+      const range = sel.getRangeAt(0);
+      if (!container.contains(range.commonAncestorContainer)) return;
+      savedTextRange = range.cloneRange();
+    }
+
+    function restoreSavedSelection() {
+      const container = getActiveTextItem();
+      if (!savedTextRange || !container || !container.contains(savedTextRange.commonAncestorContainer)) return null;
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(savedTextRange.cloneRange());
+      return sel;
+    }
+
+    function getSelectionWithinActive() {
+      let sel = window.getSelection();
+      const container = getActiveTextItem();
+      if (!container) return null;
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+        sel = restoreSavedSelection();
+      }
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+      const range = sel.getRangeAt(0);
+      if (!container.contains(range.commonAncestorContainer)) return null;
+      return { sel, range, container };
+    }
+
+    function unwrapFsSpan(span) {
+      const parent = span.parentNode;
+      if (!parent) return;
+      while (span.firstChild) {
+        parent.insertBefore(span.firstChild, span);
+      }
+      parent.removeChild(span);
+      parent.normalize();
+    }
+
+    function clearInlineTextStyle(root, styleName, attrName) {
+      root.querySelectorAll("span").forEach((span) => {
+        span.style[styleName] = "";
+        if (attrName) span.removeAttribute(attrName);
+        if (!span.getAttribute("style")) span.removeAttribute("style");
+      });
+    }
+
+    function applyFontSizeToSelection(deltaOrReset) {
+      const info = getSelectionWithinActive();
+      if (!info) return false;
+      const { range, container } = info;
+
+      const baseSize = parseFloat(window.getComputedStyle(container).fontSize);
+      let parentSpan = range.commonAncestorContainer;
+      if (parentSpan.nodeType === Node.TEXT_NODE) parentSpan = parentSpan.parentNode;
+      let referenceSize = baseSize;
+      if (parentSpan && parentSpan.closest) {
+        const closestFs = parentSpan.closest("span[data-fs]");
+        if (closestFs && container.contains(closestFs)) {
+          referenceSize = parseFloat(closestFs.style.fontSize) || baseSize;
+        }
+      }
+
+      const wrapper = document.createElement("span");
+      wrapper.setAttribute("data-fs", "1");
+      try {
+        wrapper.appendChild(range.extractContents());
+      } catch (e) {
+        return false;
+      }
+
+      wrapper.querySelectorAll("span[data-fs]").forEach((inner) => {
+        unwrapFsSpan(inner);
+      });
+
+      if (deltaOrReset === "reset") {
+        range.insertNode(wrapper);
+        unwrapFsSpan(wrapper);
+      } else {
+        const next = Math.max(10, Math.min(180, referenceSize + deltaOrReset));
+        wrapper.style.fontSize = `${next}px`;
+        range.insertNode(wrapper);
+      }
+
+      container.normalize();
+      window.getSelection().removeAllRanges();
+      storeCurrentEdits();
+      return true;
+    }
+
+    function changeFontSize(delta) {
+      if (!editMode) {
+        showEditHint("请先开启编辑，再调整字号。");
+        return;
+      }
+
+      if (applyFontSizeToSelection(delta)) {
+        showEditHint(`已调整选中文字字号（${delta > 0 ? "+" : ""}${delta}px）。`);
+        return;
+      }
+
+      const target = getActiveTextItem();
+      if (!target) {
+        showEditHint("请先点击要调整字号的文字，或选中部分文字。");
+        return;
+      }
+
+      const currentSize = parseFloat(window.getComputedStyle(target).fontSize);
+      const nextSize = Math.max(10, Math.min(180, currentSize + delta));
+      target.style.fontSize = `${nextSize}px`;
+      storeCurrentFonts();
+      showEditHint(`已调整整段字号：${Math.round(nextSize)}px`);
+    }
+
+    function resetFontSize() {
+      if (!editMode) {
+        showEditHint("请先开启编辑，再恢复字号。");
+        return;
+      }
+
+      if (applyFontSizeToSelection("reset")) {
+        showEditHint("已恢复选中文字的默认字号。");
+        return;
+      }
+
+      const target = getActiveTextItem();
+      if (!target) {
+        showEditHint("请先点击要恢复字号的文字，或选中部分文字。");
+        return;
+      }
+
+      target.style.fontSize = "";
+      target.querySelectorAll("span[data-fs]").forEach((s) => unwrapFsSpan(s));
+      storeCurrentFonts();
+      storeCurrentEdits();
+      showEditHint("已恢复这段文字的默认字号。");
+    }
+
+    function applyTextStyleToSelection(styleName, value, attrName) {
+      const info = getSelectionWithinActive();
+      if (!info) return false;
+      const { range, container } = info;
+      const wrapper = document.createElement("span");
+      wrapper.setAttribute(attrName, "1");
+
+      try {
+        wrapper.appendChild(range.extractContents());
+      } catch (e) {
+        return false;
+      }
+
+      wrapper.querySelectorAll(`span[${attrName}]`).forEach((inner) => {
+        unwrapFsSpan(inner);
+      });
+
+      clearInlineTextStyle(wrapper, styleName, attrName);
+
+      if (value) {
+        wrapper.style[styleName] = value;
+        range.insertNode(wrapper);
+      } else {
+        range.insertNode(wrapper);
+        unwrapFsSpan(wrapper);
+      }
+
+      container.normalize();
+      window.getSelection().removeAllRanges();
+      savedTextRange = null;
+      storeCurrentEdits();
+      return true;
+    }
+
+    function changeFontFamily(value) {
+      if (!editMode) {
+        showEditHint("请先开启编辑，再修改字体。");
+        return;
+      }
+
+      if (applyTextStyleToSelection("fontFamily", value, "data-ff")) {
+        showEditHint("已修改选中文字的字体。");
+        return;
+      }
+
+      const target = getActiveTextItem();
+      if (!target) {
+        showEditHint("请先点击要修改字体的文字，或选中部分文字。");
+        return;
+      }
+
+      target.style.fontFamily = value;
+      clearInlineTextStyle(target, "fontFamily", "data-ff");
+      storeCurrentStyles();
+      showEditHint(value ? "已修改整段文字的字体。" : "已恢复整段文字的默认字体。");
+    }
+
+    function changeTextColor(value) {
+      if (!editMode) {
+        showEditHint("请先开启编辑，再修改颜色。");
+        return;
+      }
+
+      if (applyTextStyleToSelection("color", value, "data-color")) {
+        showEditHint("已修改选中文字的颜色。");
+        return;
+      }
+
+      const target = getActiveTextItem();
+      if (!target) {
+        showEditHint("请先点击要修改颜色的文字，或选中部分文字。");
+        return;
+      }
+
+      target.style.color = value;
+      clearInlineTextStyle(target, "color", "data-color");
+      storeCurrentStyles();
+      showEditHint("已修改整段文字的颜色。");
+    }
+
+    function resetTextStyle() {
+      if (!editMode) {
+        showEditHint("请先开启编辑，再恢复字体颜色。");
+        return;
+      }
+
+      const info = getSelectionWithinActive();
+      if (info) {
+        const { range, container } = info;
+        const wrapper = document.createElement("span");
+        try {
+          wrapper.appendChild(range.extractContents());
+        } catch (e) {
+          return;
+        }
+        clearInlineTextStyle(wrapper, "fontFamily", "data-ff");
+        clearInlineTextStyle(wrapper, "color", "data-color");
+        wrapper.querySelectorAll("span[data-ff], span[data-color]").forEach((inner) => {
+          unwrapFsSpan(inner);
+        });
+        range.insertNode(wrapper);
+        unwrapFsSpan(wrapper);
+        container.normalize();
+        window.getSelection().removeAllRanges();
+        savedTextRange = null;
+        storeCurrentEdits();
+        showEditHint("已恢复选中文字的字体和颜色。");
+        return;
+      }
+
+      const target = getActiveTextItem();
+      if (!target) {
+        showEditHint("请先点击要恢复字体颜色的文字，或选中部分文字。");
+        return;
+      }
+
+      target.style.fontFamily = "";
+      target.style.color = "";
+      clearInlineTextStyle(target, "fontFamily", "data-ff");
+      clearInlineTextStyle(target, "color", "data-color");
+      target.querySelectorAll("span[data-ff], span[data-color]").forEach((s) => unwrapFsSpan(s));
+      storeCurrentStyles();
+      storeCurrentEdits();
+      showEditHint("已恢复这段文字的默认字体和颜色。");
+    }
+
+    function applyTextSpacingToSelection(kind, deltaOrReset) {
+      const info = getSelectionWithinActive();
+      if (!info) return false;
+      const { range, container } = info;
+      const isLetter = kind === "letter";
+      const styleName = isLetter ? "letterSpacing" : "lineHeight";
+      const attrName = isLetter ? "data-ls" : "data-lh";
+      const selector = isLetter ? "span[data-ls]" : "span[data-lh]";
+      const computed = window.getComputedStyle(container);
+      const fontSize = parseFloat(computed.fontSize) || 16;
+      const baseValue = isLetter
+        ? (parseFloat(computed.letterSpacing) || 0)
+        : (parseFloat(computed.lineHeight) || fontSize * 1.45);
+
+      let parentSpan = range.commonAncestorContainer;
+      if (parentSpan.nodeType === Node.TEXT_NODE) parentSpan = parentSpan.parentNode;
+      let referenceValue = baseValue;
+      if (parentSpan && parentSpan.closest) {
+        const closestStyled = parentSpan.closest(selector);
+        if (closestStyled && container.contains(closestStyled)) {
+          const parsed = parseFloat(closestStyled.style[styleName]);
+          if (!Number.isNaN(parsed)) referenceValue = parsed;
+        }
+      }
+
+      const wrapper = document.createElement("span");
+      wrapper.setAttribute(attrName, "1");
+      try {
+        wrapper.appendChild(range.extractContents());
+      } catch (e) {
+        return false;
+      }
+
+      wrapper.querySelectorAll(selector).forEach((inner) => {
+        unwrapFsSpan(inner);
+      });
+
+      if (deltaOrReset === "reset") {
+        wrapper.style[styleName] = "normal";
+      } else {
+        const min = isLetter ? -5 : 12;
+        const max = isLetter ? 30 : 260;
+        const next = Math.max(min, Math.min(max, referenceValue + deltaOrReset));
+        wrapper.style[styleName] = `${next}px`;
+      }
+
+      range.insertNode(wrapper);
+      container.normalize();
+      window.getSelection().removeAllRanges();
+      storeCurrentEdits();
+      return true;
+    }
+
+    function resetSpacingInSelection() {
+      const info = getSelectionWithinActive();
+      if (!info) return false;
+      const { range, container } = info;
+      const wrapper = document.createElement("span");
+      wrapper.setAttribute("data-ls", "1");
+      wrapper.setAttribute("data-lh", "1");
+
+      try {
+        wrapper.appendChild(range.extractContents());
+      } catch (e) {
+        return false;
+      }
+
+      wrapper.querySelectorAll("span[data-ls], span[data-lh]").forEach((inner) => {
+        unwrapFsSpan(inner);
+      });
+
+      wrapper.style.letterSpacing = "normal";
+      wrapper.style.lineHeight = "normal";
+      range.insertNode(wrapper);
+      container.normalize();
+      window.getSelection().removeAllRanges();
+      storeCurrentEdits();
+      return true;
+    }
+
+    function changeLetterSpacing(delta) {
+      if (!editMode) {
+        showEditHint("请先开启编辑，再调整字距。");
+        return;
+      }
+
+      if (applyTextSpacingToSelection("letter", delta)) {
+        showEditHint(`已调整选中文字的左右间距（${delta > 0 ? "+" : ""}${delta}px）。`);
+        return;
+      }
+
+      const target = getActiveTextItem();
+      if (!target) {
+        showEditHint("请先点击要调整字距的文字，或选中部分文字。");
+        return;
+      }
+
+      const current = parseFloat(window.getComputedStyle(target).letterSpacing) || 0;
+      const next = Math.max(-5, Math.min(30, current + delta));
+      target.style.letterSpacing = `${next}px`;
+      storeCurrentSpacing();
+      showEditHint(`已调整整段字距：${next.toFixed(1)}px`);
+    }
+
+    function changeLineSpacing(delta) {
+      if (!editMode) {
+        showEditHint("请先开启编辑，再调整行距。");
+        return;
+      }
+
+      if (applyTextSpacingToSelection("line", delta)) {
+        showEditHint(`已调整选中文字的上下间距（${delta > 0 ? "+" : ""}${delta}px）。`);
+        return;
+      }
+
+      const target = getActiveTextItem();
+      if (!target) {
+        showEditHint("请先点击要调整行距的文字，或选中部分文字。");
+        return;
+      }
+
+      const computed = window.getComputedStyle(target);
+      const fontSize = parseFloat(computed.fontSize) || 16;
+      const current = parseFloat(computed.lineHeight) || fontSize * 1.45;
+      const next = Math.max(12, Math.min(260, current + delta));
+      target.style.lineHeight = `${next}px`;
+      storeCurrentSpacing();
+      showEditHint(`已调整整段行距：${Math.round(next)}px`);
+    }
+
+    function resetSpacing() {
+      if (!editMode) {
+        showEditHint("请先开启编辑，再恢复间距。");
+        return;
+      }
+
+      if (resetSpacingInSelection()) {
+        showEditHint("已恢复选中文字的左右和上下间距。");
+        return;
+      }
+
+      const target = getActiveTextItem();
+      if (!target) {
+        showEditHint("请先点击要恢复间距的文字，或选中部分文字。");
+        return;
+      }
+
+      target.style.letterSpacing = "";
+      target.style.lineHeight = "";
+      target.querySelectorAll("span[data-ls], span[data-lh]").forEach((s) => unwrapFsSpan(s));
+      storeCurrentSpacing();
+      storeCurrentEdits();
+      showEditHint("已恢复这段文字的默认间距。");
+    }
+
+    textItems.forEach((el) => {
+      el.addEventListener("focus", () => {
+        activeTextItem = el;
+      });
+      el.addEventListener("click", () => {
+        activeTextItem = el;
+      });
+      el.addEventListener("mouseup", saveSelectionRange);
+      el.addEventListener("keyup", saveSelectionRange);
+      el.addEventListener("blur", storeCurrentEdits);
+      el.addEventListener("keydown", (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+          event.preventDefault();
+          storeCurrentEdits();
+        }
+      });
+    });
+
+    imageItems.forEach((img) => {
+      img.addEventListener("click", (event) => {
+        if (!editMode) return;
+        event.preventDefault();
+        currentImage = img;
+        imagePicker.click();
+      });
+    });
+
+    imagePicker.addEventListener("change", () => {
+      const file = imagePicker.files && imagePicker.files[0];
+      if (!file || !currentImage) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const savedImages = readSaved(imageStoreKey);
+        currentImage.src = reader.result;
+        savedImages[currentImage.dataset.editKey] = reader.result;
+        localStorage.setItem(imageStoreKey, JSON.stringify(savedImages));
+        imagePicker.value = "";
+        showEditHint("图片已替换并保存到当前浏览器。");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    editToggle.addEventListener("click", () => {
+      setEditMode(!editMode);
+    });
+
+    fontSmaller.addEventListener("mousedown", (e) => e.preventDefault());
+    fontLarger.addEventListener("mousedown", (e) => e.preventDefault());
+    fontReset.addEventListener("mousedown", (e) => e.preventDefault());
+    fontFamilyPicker.addEventListener("mousedown", saveSelectionRange);
+    textColorPicker.addEventListener("mousedown", saveSelectionRange);
+    styleReset.addEventListener("mousedown", (e) => e.preventDefault());
+    letterTighter.addEventListener("mousedown", (e) => e.preventDefault());
+    letterLooser.addEventListener("mousedown", (e) => e.preventDefault());
+    lineTighter.addEventListener("mousedown", (e) => e.preventDefault());
+    lineLooser.addEventListener("mousedown", (e) => e.preventDefault());
+    spacingReset.addEventListener("mousedown", (e) => e.preventDefault());
+
+    fontSmaller.addEventListener("click", () => {
+      changeFontSize(-2);
+    });
+
+    fontLarger.addEventListener("click", () => {
+      changeFontSize(2);
+    });
+
+    fontReset.addEventListener("click", resetFontSize);
+
+    fontFamilyPicker.addEventListener("change", () => {
+      changeFontFamily(fontFamilyPicker.value);
+    });
+
+    textColorPicker.addEventListener("change", () => {
+      changeTextColor(textColorPicker.value);
+    });
+
+    styleReset.addEventListener("click", resetTextStyle);
+
+    letterTighter.addEventListener("click", () => {
+      changeLetterSpacing(-1);
+    });
+
+    letterLooser.addEventListener("click", () => {
+      changeLetterSpacing(1);
+    });
+
+    lineTighter.addEventListener("click", () => {
+      changeLineSpacing(-2);
+    });
+
+    lineLooser.addEventListener("click", () => {
+      changeLineSpacing(2);
+    });
+
+    spacingReset.addEventListener("click", resetSpacing);
+
+    saveEdits.addEventListener("click", () => {
+      storeCurrentEdits();
+      storeCurrentFonts();
+      storeCurrentSpacing();
+      storeCurrentStyles();
+    });
+
+    clearEdits.addEventListener("click", () => {
+      if (!window.confirm("确定要清除本地保存的文字和图片修改吗？页面会刷新。")) return;
+      localStorage.removeItem(textStoreKey);
+      localStorage.removeItem(imageStoreKey);
+      localStorage.removeItem(fontStoreKey);
+      localStorage.removeItem(spacingStoreKey);
+      localStorage.removeItem(styleStoreKey);
+      localStorage.removeItem(deletedSectionsKey);
+      window.location.reload();
+    });
+
+    const deleteSection = document.getElementById("deleteSection");
+    const deletedSectionsKey = "portfolio-deleted-sections-v1";
+    let deleteMode = false;
+    let deletedSections = [];
+
+    function loadDeletedSections() {
+      try {
+        deletedSections = JSON.parse(localStorage.getItem(deletedSectionsKey) || "[]");
+      } catch (e) {
+        deletedSections = [];
+      }
+    }
+
+    function saveDeletedSections() {
+      localStorage.setItem(deletedSectionsKey, JSON.stringify(deletedSections));
+    }
+
+    function toggleDeleteMode() {
+      deleteMode = !deleteMode;
+      deleteSection.style.background = deleteMode ? "#c53030" : "#ffeaea";
+      deleteSection.style.color = deleteMode ? "#fff" : "#c53030";
+      deleteSection.textContent = deleteMode ? "✅ 点击板块删除" : "🗑 删除板块";
+
+      if (deleteMode) {
+        showEditHint("已开启删除模式：点击任意板块即可删除（首页header不能删除）。再次点击按钮可关闭删除模式。");
+        document.querySelectorAll("section").forEach(section => {
+          if (section.id !== "home") {
+            section.style.outline = "3px dashed #c53030";
+            section.style.outlineOffset = "6px";
+            section.style.cursor = "pointer";
+          }
+        });
+      } else {
+        document.querySelectorAll("section").forEach(section => {
+          section.style.outline = "";
+          section.style.outlineOffset = "";
+          section.style.cursor = "";
+        });
+      }
+    }
+
+    function handleSectionClick(event) {
+      if (!deleteMode) return;
+      const section = event.target.closest("section");
+      if (!section || section.id === "home") return;
+
+      event.preventDefault();
+      const sectionId = section.id;
+      const sectionHtml = section.outerHTML;
+      const sectionIndex = Array.from(document.querySelectorAll("section")).indexOf(section);
+
+      if (confirm(`确定要删除「${section.querySelector("h2.section-title")?.textContent || section.id}」板块吗？`)) {
+        deletedSections.push({
+          id: sectionId,
+          html: sectionHtml,
+          index: sectionIndex
+        });
+        saveDeletedSections();
+        section.remove();
+        showEditHint(`已删除「${sectionId}」板块。如需恢复，请点击"撤销删除"按钮。`);
+        deleteSection.textContent = "↩️ 撤销删除";
+      }
+    }
+
+    function undoDelete() {
+      if (deletedSections.length === 0) {
+        showEditHint("没有可恢复的板块。");
+        return;
+      }
+
+      const lastDeleted = deletedSections.pop();
+      saveDeletedSections();
+
+      const main = document.querySelector("main.page");
+      const sections = main.querySelectorAll("section");
+      const insertBeforeIndex = Math.min(lastDeleted.index, sections.length);
+      const insertBeforeEl = sections[insertBeforeIndex] || main.querySelector("footer");
+
+      if (insertBeforeEl) {
+        insertBeforeEl.insertAdjacentHTML("beforebegin", lastDeleted.html);
+      } else {
+        main.insertAdjacentHTML("beforeend", lastDeleted.html);
+      }
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
+    }
+
+    deleteSection.addEventListener("click", () => {
+      if (!editMode) {
+        showEditHint("请先开启编辑模式。");
+        return;
+      }
+
+      if (deleteMode && deletedSections.length > 0 && deleteSection.textContent.includes("撤销")) {
+        undoDelete();
+        deleteSection.textContent = "🗑 删除板块";
+        deleteSection.style.background = "#ffeaea";
+        deleteSection.style.color = "#c53030";
+        deleteMode = false;
+        document.querySelectorAll("section").forEach(section => {
+          section.style.outline = "";
+          section.style.outlineOffset = "";
+          section.style.cursor = "";
+        });
+      } else {
+        toggleDeleteMode();
+      }
+    });
+
+    document.addEventListener("click", handleSectionClick);
+
+    loadDeletedSections();
+
+    applySavedEdits();
   </script>
 </body>
 </html>
